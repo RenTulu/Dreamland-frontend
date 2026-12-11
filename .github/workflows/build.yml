@@ -16,6 +16,24 @@ jobs:
           if (-not $proj) { Write-Error "Dreamlands.csproj not found"; exit 1 }
           "PROJ=$($proj.FullName)" >> $env:GITHUB_ENV
           "PROJDIR=$($proj.DirectoryName)" >> $env:GITHUB_ENV
+      - name: Pick UWP SDK
+        shell: pwsh
+        run: |
+          $root = "${env:ProgramFiles(x86)}\Windows Kits\10\Platforms\UAP"
+          function Best {
+            Get-ChildItem $root -ErrorAction SilentlyContinue |
+              Where-Object { [version]$_.Name -ge [version]'10.0.17763.0' } |
+              Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+          }
+          Write-Host "Installed UAP SDKs:"; Get-ChildItem $root -ErrorAction SilentlyContinue | ForEach-Object { $_.Name }
+          $v = Best
+          if (-not $v) {
+            choco install windows-sdk-10-version-2004-all -y --no-progress
+            $v = Best
+          }
+          if (-not $v) { Write-Error "No UWP SDK available"; exit 1 }
+          "SDKVER=$($v.Name)" >> $env:GITHUB_ENV
+          Write-Host "Using SDK $($v.Name)"
       - name: Make sideload cert
         shell: pwsh
         run: |
@@ -25,10 +43,10 @@ jobs:
           Export-Certificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\Dreamlands.cer"
       - name: Restore
         shell: pwsh
-        run: msbuild "$env:PROJ" -t:Restore -p:Configuration=Release -p:Platform=x64
+        run: msbuild "$env:PROJ" -t:Restore -p:Configuration=Release -p:Platform=x64 "-p:TargetPlatformVersion=$env:SDKVER"
       - name: Build package
         shell: pwsh
-        run: msbuild "$env:PROJ" -p:Configuration=Release -p:Platform=x64 -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly "-p:AppxPackageDir=$env:GITHUB_WORKSPACE/out/" -p:AppxPackageSigningEnabled=true "-p:PackageCertificateKeyFile=$env:PROJDIR\Dreamlands_Key.pfx" -p:PackageCertificatePassword=dreamlands
+        run: msbuild "$env:PROJ" -p:Configuration=Release -p:Platform=x64 "-p:TargetPlatformVersion=$env:SDKVER" -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly "-p:AppxPackageDir=$env:GITHUB_WORKSPACE/out/" -p:AppxPackageSigningEnabled=true "-p:PackageCertificateKeyFile=$env:PROJDIR\Dreamlands_Key.pfx" -p:PackageCertificatePassword=dreamlands
       - uses: actions/upload-artifact@v4
         with:
           name: Dreamlands-xbox
