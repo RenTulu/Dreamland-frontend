@@ -9,23 +9,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
+      - name: Find project
+        shell: pwsh
+        run: |
+          $proj = Get-ChildItem -Recurse -Filter Dreamlands.csproj | Select-Object -First 1
+          if (-not $proj) { Write-Error "Dreamlands.csproj not found"; exit 1 }
+          "PROJ=$($proj.FullName)" >> $env:GITHUB_ENV
+          "PROJDIR=$($proj.DirectoryName)" >> $env:GITHUB_ENV
       - name: Make sideload cert
         shell: pwsh
         run: |
           $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=Dreamlands" -KeyUsage DigitalSignature -FriendlyName Dreamlands -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3","2.5.29.19={text}")
           $pw = ConvertTo-SecureString -String "dreamlands" -Force -AsPlainText
-          Export-PfxCertificate -Cert $cert -FilePath Dreamlands/Dreamlands_Key.pfx -Password $pw
-          Export-Certificate -Cert $cert -FilePath Dreamlands.cer
+          Export-PfxCertificate -Cert $cert -FilePath "$env:PROJDIR\Dreamlands_Key.pfx" -Password $pw
+          Export-Certificate -Cert $cert -FilePath "$env:GITHUB_WORKSPACE\Dreamlands.cer"
       - name: Restore
-        run: msbuild Dreamlands/Dreamlands.csproj -t:Restore -p:Configuration=Release -p:Platform=x64
+        shell: pwsh
+        run: msbuild "$env:PROJ" -t:Restore -p:Configuration=Release -p:Platform=x64
       - name: Build package
-        run: >
-          msbuild Dreamlands/Dreamlands.csproj -p:Configuration=Release -p:Platform=x64
-          -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly
-          -p:AppxPackageDir="${{ github.workspace }}\out\"
-          -p:AppxPackageSigningEnabled=true
-          -p:PackageCertificateKeyFile="${{ github.workspace }}\Dreamlands\Dreamlands_Key.pfx"
-          -p:PackageCertificatePassword=dreamlands
+        shell: pwsh
+        run: msbuild "$env:PROJ" -p:Configuration=Release -p:Platform=x64 -p:AppxBundle=Never -p:UapAppxPackageBuildMode=SideloadOnly "-p:AppxPackageDir=$env:GITHUB_WORKSPACE/out/" -p:AppxPackageSigningEnabled=true "-p:PackageCertificateKeyFile=$env:PROJDIR\Dreamlands_Key.pfx" -p:PackageCertificatePassword=dreamlands
       - uses: actions/upload-artifact@v4
         with:
           name: Dreamlands-xbox
