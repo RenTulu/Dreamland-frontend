@@ -162,13 +162,49 @@ namespace Dreamlands
             return cv;
         }
 
+        // Tiny parser for the "M x,y C x1,y1 x2,y2 x3,y3 ..." paths used by the tentacles.
+        static Geometry ParsePath(string d)
+        {
+            var t = d.Replace(",", " ").Replace("M", " M ").Replace("C", " C ")
+                     .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            double N(int i) => double.Parse(t[i], System.Globalization.CultureInfo.InvariantCulture);
+            var fig = new PathFigure();
+            int k = 0;
+            while (k < t.Length)
+            {
+                if (t[k] == "M")
+                {
+                    fig.StartPoint = new Windows.Foundation.Point(N(k + 1), N(k + 2));
+                    k += 3;
+                }
+                else if (t[k] == "C")
+                {
+                    k++;
+                    while (k < t.Length && t[k] != "M" && t[k] != "C")
+                    {
+                        fig.Segments.Add(new BezierSegment
+                        {
+                            Point1 = new Windows.Foundation.Point(N(k), N(k + 1)),
+                            Point2 = new Windows.Foundation.Point(N(k + 2), N(k + 3)),
+                            Point3 = new Windows.Foundation.Point(N(k + 4), N(k + 5))
+                        });
+                        k += 6;
+                    }
+                }
+                else k++;
+            }
+            var g = new PathGeometry();
+            g.Figures.Add(fig);
+            return g;
+        }
+
         static void AddTentacle(Canvas cv, Storyboard sb, string data, double px, double py)
         {
             var rot = new RotateTransform { CenterX = px, CenterY = py };
             var group = new Canvas { RenderTransform = rot };
             group.Children.Add(new Path
             {
-                Data = (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry), data),
+                Data = ParsePath(data),
                 Stroke = new SolidColorBrush(C(0x1F, 0x5C, 0x4A)),
                 StrokeThickness = 9,
                 StrokeStartLineCap = PenLineCap.Round,
@@ -176,7 +212,7 @@ namespace Dreamlands
             });
             group.Children.Add(new Path // thin bright highlight so the tentacle pops
             {
-                Data = (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry), data),
+                Data = ParsePath(data),
                 Stroke = new SolidColorBrush(C(0x3F, 0xBF, 0x98)),
                 StrokeThickness = 2,
                 Opacity = 0.55,
@@ -192,8 +228,7 @@ namespace Dreamlands
                 Duration = TimeSpan.FromSeconds(secs),
                 AutoReverse = true,
                 RepeatBehavior = RepeatBehavior.Forever,
-                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
-                BeginTime = TimeSpan.FromSeconds(-Rnd.NextDouble() * secs)
+                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
             }, rot, "Angle");
         }
 
@@ -563,16 +598,16 @@ namespace Dreamlands
             var t = new TranslateTransform();
             e.RenderTransform = t;
             Canvas.SetLeft(e, rnd.NextDouble() * w);
-            Canvas.SetTop(e, 0);
+            Canvas.SetTop(e, h + 20);
             Ambient.Children.Add(e);
 
             double rise = 14 + rnd.NextDouble() * 18;
             var up = new DoubleAnimation
             {
-                From = h + 20, To = -30,
+                From = 0, To = -(h + 60),
                 Duration = TimeSpan.FromSeconds(rise),
                 RepeatBehavior = RepeatBehavior.Forever,
-                BeginTime = TimeSpan.FromSeconds(-rnd.NextDouble() * rise) // start mid-way so they're spread out
+                BeginTime = TimeSpan.FromSeconds(rnd.NextDouble() * rise) // staggered start
             };
             Storyboard.SetTarget(up, t);
             Storyboard.SetTargetProperty(up, "Y");
