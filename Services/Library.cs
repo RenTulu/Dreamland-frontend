@@ -47,10 +47,43 @@ namespace Dreamlands.Services
             picker.FileTypeFilter.Add("*");
             var folder = await picker.PickSingleFolderAsync();
             if (folder == null) return false;
+            foreach (var t in Tokens())
+            {
+                try
+                {
+                    var existing = await StorageApplicationPermissions.FutureAccessList.GetFolderAsync(t);
+                    if (existing.IsEqual(folder)) return false; // already added
+                }
+                catch { }
+            }
             var tokens = Tokens();
             tokens.Add(StorageApplicationPermissions.FutureAccessList.Add(folder));
             ApplicationData.Current.LocalSettings.Values[Key] = string.Join("|", tokens);
             return true;
+        }
+
+        // Saved ROM folders as (token, label) pairs.
+        public static async Task<List<KeyValuePair<string, string>>> ListFoldersAsync()
+        {
+            var list = new List<KeyValuePair<string, string>>();
+            foreach (var t in Tokens())
+            {
+                try
+                {
+                    var f = await StorageApplicationPermissions.FutureAccessList.GetFolderAsync(t);
+                    list.Add(new KeyValuePair<string, string>(t, string.IsNullOrEmpty(f.Path) ? f.DisplayName : f.Path));
+                }
+                catch { }
+            }
+            return list;
+        }
+
+        public static void RemoveFolder(string token)
+        {
+            var tokens = Tokens();
+            tokens.Remove(token);
+            ApplicationData.Current.LocalSettings.Values[Key] = string.Join("|", tokens);
+            try { StorageApplicationPermissions.FutureAccessList.Remove(token); } catch { }
         }
 
         public static async Task<List<Game>> ScanAsync()
