@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+  <rect x="18" y="28" width="404" height="224" rx="18" fill="#0B1A17" stroke="#6FE0B5" stroke-width="4"/>
+  <rect x="36" y="46" width="368" height="8" fill="#7A3E9D"/>
+  <text x="220" y="148" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#6FE0B5" letter-spacing="3">LYNX</text>
+  <text x="220" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#D6F5E8" letter-spacing="2">ATARI  1989</text>
+</svg>

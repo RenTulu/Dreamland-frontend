@@ -1,0 +1,839 @@
+{
+  "systems": [
+    {
+      "id": "nes",
+      "folder": "nes",
+      "aliases": [
+        "famicom",
+        "nintendo"
+      ],
+      "name": "NES",
+      "fullName": "Nintendo Entertainment System",
+      "manufacturer": "Nintendo",
+      "year": "1983",
+      "hardware": "Console",
+      "extensions": [
+        ".nes",
+        ".fds",
+        ".unf",
+        ".unif"
+      ],
+      "libretro": "Nintendo - Nintendo Entertainment System",
+      "alwaysShow": false
+    },
+    {
+      "id": "snes",
+      "folder": "snes",
+      "aliases": [
+        "sfc",
+        "supernintendo"
+      ],
+      "name": "SUPER NINTENDO",
+      "fullName": "Super Nintendo Entertainment System",
+      "manufacturer": "Nintendo",
+      "year": "1990",
+      "hardware": "Console",
+      "extensions": [
+        ".sfc",
+        ".smc",
+        ".fig",
+        ".swc"
+      ],
+      "libretro": "Nintendo - Super Nintendo Entertainment System",
+      "alwaysShow": false
+    },
+    {
+      "id": "n64",
+      "folder": "n64",
+      "aliases": [
+        "nintendo64"
+      ],
+      "name": "NINTENDO 64",
+      "fullName": "Nintendo 64",
+      "manufacturer": "Nintendo",
+      "year": "1996",
+      "hardware": "Console",
+      "extensions": [
+        ".n64",
+        ".z64",
+        ".v64"
+      ],
+      "libretro": "Nintendo - Nintendo 64",
+      "alwaysShow": false
+    },
+    {
+      "id": "gc",
+      "folder": "gc",
+      "aliases": [
+        "gamecube",
+        "ngc"
+      ],
+      "name": "GAMECUBE",
+      "fullName": "Nintendo GameCube",
+      "manufacturer": "Nintendo",
+      "year": "2001",
+      "hardware": "Console",
+      "extensions": [
+        ".gcm",
+        ".gcz",
+        ".rvz",
+        ".iso",
+        ".ciso"
+      ],
+      "libretro": "Nintendo - GameCube",
+      "alwaysShow": false
+    },
+    {
+      "id": "wii",
+      "folder": "wii",
+      "aliases": [],
+      "name": "WII",
+      "fullName": "Nintendo Wii",
+      "manufacturer": "Nintendo",
+      "year": "2006",
+      "hardware": "Console",
+      "extensions": [
+        ".wbfs",
+        ".wad",
+        ".iso",
+        ".rvz",
+        ".wia"
+      ],
+      "libretro": "Nintendo - Wii",
+      "alwaysShow": false
+    },
+    {
+      "id": "gb",
+      "folder": "gb",
+      "aliases": [
+        "gameboy"
+      ],
+      "name": "GAME BOY",
+      "fullName": "Nintendo Game Boy",
+      "manufacturer": "Nintendo",
+      "year": "1989",
+      "hardware": "Handheld",
+      "extensions": [
+        ".gb"
+      ],
+      "libretro": "Nintendo - Game Boy",
+      "alwaysShow": false
+    },
+    {
+      "id": "gbc",
+      "folder": "gbc",
+      "aliases": [
+        "gameboycolor"
+      ],
+      "name": "GAME BOY COLOR",
+      "fullName": "Nintendo Game Boy Color",
+      "manufacturer": "Nintendo",
+      "year": "1998",
+      "hardware": "Handheld",
+      "extensions": [
+        ".gbc"
+      ],
+      "libretro": "Nintendo - Game Boy Color",
+      "alwaysShow": false
+    },
+    {
+      "id": "gba",
+      "folder": "gba",
+      "aliases": [
+        "gameboyadvance"
+      ],
+      "name": "GAME BOY ADVANCE",
+      "fullName": "Nintendo Game Boy Advance",
+      "manufacturer": "Nintendo",
+      "year": "2001",
+      "hardware": "Handheld",
+      "extensions": [
+        ".gba"
+      ],
+      "libretro": "Nintendo - Game Boy Advance",
+      "alwaysShow": false
+    },
+    {
+      "id": "nds",
+      "folder": "nds",
+      "aliases": [
+        "ds",
+        "nintendo ds"
+      ],
+      "name": "NINTENDO DS",
+      "fullName": "Nintendo DS",
+      "manufacturer": "Nintendo",
+      "year": "2004",
+      "hardware": "Handheld",
+      "extensions": [
+        ".nds",
+        ".dsi"
+      ],
+      "libretro": "Nintendo - Nintendo DS",
+      "alwaysShow": false
+    },
+    {
+      "id": "3ds",
+      "folder": "3ds",
+      "aliases": [
+        "n3ds"
+      ],
+      "name": "NINTENDO 3DS",
+      "fullName": "Nintendo 3DS",
+      "manufacturer": "Nintendo",
+      "year": "2011",
+      "hardware": "Handheld",
+      "extensions": [
+        ".3ds",
+        ".cci",
+        ".cia",
+        ".cxi"
+      ],
+      "libretro": "Nintendo - Nintendo 3DS",
+      "alwaysShow": false
+    },
+    {
+      "id": "virtualboy",
+      "folder": "virtualboy",
+      "aliases": [
+        "vb"
+      ],
+      "name": "VIRTUAL BOY",
+      "fullName": "Nintendo Virtual Boy",
+      "manufacturer": "Nintendo",
+      "year": "1995",
+      "hardware": "Console",
+      "extensions": [
+        ".vb",
+        ".vboy"
+      ],
+      "libretro": "Nintendo - Virtual Boy",
+      "alwaysShow": false
+    },
+    {
+      "id": "mastersystem",
+      "folder": "mastersystem",
+      "aliases": [
+        "sms",
+        "markiii"
+      ],
+      "name": "MASTER SYSTEM",
+      "fullName": "Sega Master System",
+      "manufacturer": "Sega",
+      "year": "1985",
+      "hardware": "Console",
+      "extensions": [
+        ".sms"
+      ],
+      "libretro": "Sega - Master System - Mark III",
+      "alwaysShow": false
+    },
+    {
+      "id": "megadrive",
+      "folder": "megadrive",
+      "aliases": [
+        "genesis",
+        "md",
+        "sega"
+      ],
+      "name": "MEGA DRIVE",
+      "fullName": "Sega Mega Drive / Genesis",
+      "manufacturer": "Sega",
+      "year": "1988",
+      "hardware": "Console",
+      "extensions": [
+        ".md",
+        ".gen",
+        ".smd"
+      ],
+      "libretro": "Sega - Mega Drive - Genesis",
+      "alwaysShow": false
+    },
+    {
+      "id": "segacd",
+      "folder": "segacd",
+      "aliases": [
+        "megacd",
+        "scd"
+      ],
+      "name": "SEGA CD",
+      "fullName": "Sega CD / Mega-CD",
+      "manufacturer": "Sega",
+      "year": "1991",
+      "hardware": "Console",
+      "extensions": [
+        ".cue",
+        ".iso",
+        ".chd"
+      ],
+      "libretro": "Sega - Mega-CD - Sega CD",
+      "alwaysShow": false
+    },
+    {
+      "id": "sega32x",
+      "folder": "sega32x",
+      "aliases": [
+        "32x"
+      ],
+      "name": "32X",
+      "fullName": "Sega 32X",
+      "manufacturer": "Sega",
+      "year": "1994",
+      "hardware": "Console",
+      "extensions": [
+        ".32x"
+      ],
+      "libretro": "Sega - 32X",
+      "alwaysShow": false
+    },
+    {
+      "id": "saturn",
+      "folder": "saturn",
+      "aliases": [
+        "segasaturn"
+      ],
+      "name": "SATURN",
+      "fullName": "Sega Saturn",
+      "manufacturer": "Sega",
+      "year": "1994",
+      "hardware": "Console",
+      "extensions": [
+        ".cue",
+        ".iso",
+        ".chd",
+        ".mds"
+      ],
+      "libretro": "Sega - Saturn",
+      "alwaysShow": false
+    },
+    {
+      "id": "dreamcast",
+      "folder": "dreamcast",
+      "aliases": [
+        "dc"
+      ],
+      "name": "DREAMCAST",
+      "fullName": "Sega Dreamcast",
+      "manufacturer": "Sega",
+      "year": "1998",
+      "hardware": "Console",
+      "extensions": [
+        ".gdi",
+        ".cdi",
+        ".chd",
+        ".cue"
+      ],
+      "libretro": "Sega - Dreamcast",
+      "alwaysShow": false
+    },
+    {
+      "id": "gamegear",
+      "folder": "gamegear",
+      "aliases": [
+        "gg"
+      ],
+      "name": "GAME GEAR",
+      "fullName": "Sega Game Gear",
+      "manufacturer": "Sega",
+      "year": "1990",
+      "hardware": "Handheld",
+      "extensions": [
+        ".gg"
+      ],
+      "libretro": "Sega - Game Gear",
+      "alwaysShow": false
+    },
+    {
+      "id": "psx",
+      "folder": "psx",
+      "aliases": [
+        "ps1",
+        "playstation"
+      ],
+      "name": "PLAYSTATION",
+      "fullName": "Sony PlayStation",
+      "manufacturer": "Sony",
+      "year": "1994",
+      "hardware": "Console",
+      "extensions": [
+        ".cue",
+        ".bin",
+        ".iso",
+        ".chd",
+        ".pbp",
+        ".img"
+      ],
+      "libretro": "Sony - PlayStation",
+      "alwaysShow": false
+    },
+    {
+      "id": "ps2",
+      "folder": "ps2",
+      "aliases": [
+        "playstation2"
+      ],
+      "name": "PLAYSTATION 2",
+      "fullName": "Sony PlayStation 2",
+      "manufacturer": "Sony",
+      "year": "2000",
+      "hardware": "Console",
+      "extensions": [
+        ".iso",
+        ".chd",
+        ".cso",
+        ".gz"
+      ],
+      "libretro": "Sony - PlayStation 2",
+      "alwaysShow": false
+    },
+    {
+      "id": "psp",
+      "folder": "psp",
+      "aliases": [],
+      "name": "PSP",
+      "fullName": "Sony PlayStation Portable",
+      "manufacturer": "Sony",
+      "year": "2004",
+      "hardware": "Handheld",
+      "extensions": [
+        ".iso",
+        ".cso",
+        ".pbp",
+        ".chd"
+      ],
+      "libretro": "Sony - PlayStation Portable",
+      "alwaysShow": false
+    },
+    {
+      "id": "psvita",
+      "folder": "psvita",
+      "aliases": [
+        "vita"
+      ],
+      "name": "PS VITA",
+      "fullName": "Sony PlayStation Vita",
+      "manufacturer": "Sony",
+      "year": "2011",
+      "hardware": "Handheld",
+      "extensions": [
+        ".vpk"
+      ],
+      "libretro": "Sony - PlayStation Vita",
+      "alwaysShow": false
+    },
+    {
+      "id": "ps3",
+      "folder": "ps3",
+      "aliases": [
+        "playstation3"
+      ],
+      "name": "PLAYSTATION 3",
+      "fullName": "Sony PlayStation 3",
+      "manufacturer": "Sony",
+      "year": "2006",
+      "hardware": "Console",
+      "extensions": [
+        ".iso",
+        ".pkg"
+      ],
+      "libretro": "Sony - PlayStation 3",
+      "alwaysShow": false
+    },
+    {
+      "id": "ps4",
+      "folder": "ps4",
+      "aliases": [
+        "playstation4"
+      ],
+      "name": "PLAYSTATION 4",
+      "fullName": "Sony PlayStation 4",
+      "manufacturer": "Sony",
+      "year": "2013",
+      "hardware": "Console",
+      "extensions": [
+        ".pkg"
+      ],
+      "libretro": "Sony - PlayStation 4",
+      "alwaysShow": false
+    },
+    {
+      "id": "xbox",
+      "folder": "xbox",
+      "aliases": [],
+      "name": "XBOX",
+      "fullName": "Microsoft Xbox",
+      "manufacturer": "Microsoft",
+      "year": "2001",
+      "hardware": "Console",
+      "extensions": [
+        ".iso",
+        ".xiso"
+      ],
+      "libretro": "Microsoft - Xbox",
+      "alwaysShow": false
+    },
+    {
+      "id": "xbox360",
+      "folder": "xbox360",
+      "aliases": [
+        "x360"
+      ],
+      "name": "XBOX 360",
+      "fullName": "Microsoft Xbox 360",
+      "manufacturer": "Microsoft",
+      "year": "2005",
+      "hardware": "Console",
+      "extensions": [
+        ".iso",
+        ".xex"
+      ],
+      "libretro": "Microsoft - Xbox 360",
+      "alwaysShow": false
+    },
+    {
+      "id": "atari2600",
+      "folder": "atari2600",
+      "aliases": [
+        "2600",
+        "atari"
+      ],
+      "name": "ATARI 2600",
+      "fullName": "Atari 2600",
+      "manufacturer": "Atari",
+      "year": "1977",
+      "hardware": "Console",
+      "extensions": [
+        ".a26"
+      ],
+      "libretro": "Atari - 2600",
+      "alwaysShow": false
+    },
+    {
+      "id": "atari5200",
+      "folder": "atari5200",
+      "aliases": [
+        "5200"
+      ],
+      "name": "ATARI 5200",
+      "fullName": "Atari 5200",
+      "manufacturer": "Atari",
+      "year": "1982",
+      "hardware": "Console",
+      "extensions": [
+        ".a52"
+      ],
+      "libretro": "Atari - 5200",
+      "alwaysShow": false
+    },
+    {
+      "id": "atari7800",
+      "folder": "atari7800",
+      "aliases": [
+        "7800"
+      ],
+      "name": "ATARI 7800",
+      "fullName": "Atari 7800",
+      "manufacturer": "Atari",
+      "year": "1986",
+      "hardware": "Console",
+      "extensions": [
+        ".a78"
+      ],
+      "libretro": "Atari - 7800",
+      "alwaysShow": false
+    },
+    {
+      "id": "atarilynx",
+      "folder": "atarilynx",
+      "aliases": [
+        "lynx"
+      ],
+      "name": "LYNX",
+      "fullName": "Atari Lynx",
+      "manufacturer": "Atari",
+      "year": "1989",
+      "hardware": "Handheld",
+      "extensions": [
+        ".lnx"
+      ],
+      "libretro": "Atari - Lynx",
+      "alwaysShow": false
+    },
+    {
+      "id": "atarijaguar",
+      "folder": "atarijaguar",
+      "aliases": [
+        "jaguar"
+      ],
+      "name": "JAGUAR",
+      "fullName": "Atari Jaguar",
+      "manufacturer": "Atari",
+      "year": "1993",
+      "hardware": "Console",
+      "extensions": [
+        ".j64",
+        ".jag",
+        ".abs",
+        ".cof"
+      ],
+      "libretro": "Atari - Jaguar",
+      "alwaysShow": false
+    },
+    {
+      "id": "pcengine",
+      "folder": "pcengine",
+      "aliases": [
+        "tg16",
+        "turbografx",
+        "pce"
+      ],
+      "name": "PC ENGINE",
+      "fullName": "NEC PC Engine / TurboGrafx-16",
+      "manufacturer": "NEC",
+      "year": "1987",
+      "hardware": "Console",
+      "extensions": [
+        ".pce",
+        ".sgx"
+      ],
+      "libretro": "NEC - PC Engine - TurboGrafx 16",
+      "alwaysShow": false
+    },
+    {
+      "id": "neogeo",
+      "folder": "neogeo",
+      "aliases": [
+        "aes",
+        "mvs"
+      ],
+      "name": "NEO GEO",
+      "fullName": "SNK Neo Geo",
+      "manufacturer": "SNK",
+      "year": "1990",
+      "hardware": "Console",
+      "extensions": [
+        ".neo"
+      ],
+      "libretro": "SNK - Neo Geo",
+      "alwaysShow": false
+    },
+    {
+      "id": "ngp",
+      "folder": "ngp",
+      "aliases": [
+        "ngpc",
+        "neogeopocket"
+      ],
+      "name": "NEO GEO POCKET",
+      "fullName": "SNK Neo Geo Pocket / Color",
+      "manufacturer": "SNK",
+      "year": "1998",
+      "hardware": "Handheld",
+      "extensions": [
+        ".ngp",
+        ".ngc",
+        ".npc"
+      ],
+      "libretro": "SNK - Neo Geo Pocket Color",
+      "alwaysShow": false
+    },
+    {
+      "id": "wonderswan",
+      "folder": "wonderswan",
+      "aliases": [
+        "ws",
+        "wsc"
+      ],
+      "name": "WONDERSWAN",
+      "fullName": "Bandai WonderSwan / Color",
+      "manufacturer": "Bandai",
+      "year": "1999",
+      "hardware": "Handheld",
+      "extensions": [
+        ".ws",
+        ".wsc"
+      ],
+      "libretro": "Bandai - WonderSwan Color",
+      "alwaysShow": false
+    },
+    {
+      "id": "mame",
+      "folder": "mame",
+      "aliases": [
+        "arcade"
+      ],
+      "name": "ARCADE",
+      "fullName": "Arcade / MAME",
+      "manufacturer": "Arcade",
+      "year": "1971",
+      "hardware": "Arcade",
+      "extensions": [
+        ".zip",
+        ".7z"
+      ],
+      "libretro": "MAME",
+      "alwaysShow": false
+    },
+    {
+      "id": "fbneo",
+      "folder": "fbneo",
+      "aliases": [
+        "fba",
+        "fbalpha"
+      ],
+      "name": "FBNEO",
+      "fullName": "FinalBurn Neo",
+      "manufacturer": "Arcade",
+      "year": "1999",
+      "hardware": "Arcade",
+      "extensions": [
+        ".zip",
+        ".7z"
+      ],
+      "libretro": "FBNeo - Arcade Games",
+      "alwaysShow": false
+    },
+    {
+      "id": "dos",
+      "folder": "dos",
+      "aliases": [
+        "pc"
+      ],
+      "name": "DOS",
+      "fullName": "DOS (PC)",
+      "manufacturer": "PC",
+      "year": "1981",
+      "hardware": "Computer",
+      "extensions": [
+        ".dosz",
+        ".zip",
+        ".exe",
+        ".com",
+        ".bat",
+        ".conf"
+      ],
+      "libretro": "DOS",
+      "alwaysShow": false
+    },
+    {
+      "id": "scummvm",
+      "folder": "scummvm",
+      "aliases": [],
+      "name": "SCUMMVM",
+      "fullName": "ScummVM Game Engine",
+      "manufacturer": "ScummVM",
+      "year": "2001",
+      "hardware": "Engine",
+      "extensions": [
+        ".scummvm"
+      ],
+      "libretro": "ScummVM",
+      "alwaysShow": true
+    },
+    {
+      "id": "msx",
+      "folder": "msx",
+      "aliases": [
+        "msx2"
+      ],
+      "name": "MSX",
+      "fullName": "MSX / MSX2",
+      "manufacturer": "Microsoft / ASCII",
+      "year": "1983",
+      "hardware": "Computer",
+      "extensions": [
+        ".rom",
+        ".mx1",
+        ".mx2",
+        ".dsk"
+      ],
+      "libretro": "Microsoft - MSX",
+      "alwaysShow": false
+    },
+    {
+      "id": "c64",
+      "folder": "c64",
+      "aliases": [
+        "commodore64",
+        "commodore"
+      ],
+      "name": "COMMODORE 64",
+      "fullName": "Commodore 64",
+      "manufacturer": "Commodore",
+      "year": "1982",
+      "hardware": "Computer",
+      "extensions": [
+        ".d64",
+        ".t64",
+        ".prg",
+        ".crt",
+        ".tap"
+      ],
+      "libretro": "Commodore - 64",
+      "alwaysShow": false
+    },
+    {
+      "id": "amiga",
+      "folder": "amiga",
+      "aliases": [],
+      "name": "AMIGA",
+      "fullName": "Commodore Amiga",
+      "manufacturer": "Commodore",
+      "year": "1985",
+      "hardware": "Computer",
+      "extensions": [
+        ".adf",
+        ".adz",
+        ".dms",
+        ".ipf",
+        ".hdf",
+        ".lha"
+      ],
+      "libretro": "Commodore - Amiga",
+      "alwaysShow": false
+    },
+    {
+      "id": "ports",
+      "folder": "ports",
+      "aliases": [],
+      "name": "PORTS",
+      "fullName": "Ports",
+      "manufacturer": "Various",
+      "year": "",
+      "hardware": "Port",
+      "extensions": [
+        ".exe",
+        ".bat",
+        ".lnk",
+        ".url",
+        ".desktop",
+        ".sh"
+      ],
+      "libretro": "Ports",
+      "alwaysShow": true
+    },
+    {
+      "id": "rpgmaker",
+      "folder": "rpgmaker",
+      "aliases": [
+        "rpg",
+        "easyrpg"
+      ],
+      "name": "RPG MAKER",
+      "fullName": "RPG Maker",
+      "manufacturer": "Enterbrain",
+      "year": "1992",
+      "hardware": "Engine",
+      "extensions": [
+        ".ini",
+        ".exe",
+        ".rxproj",
+        ".rvproj",
+        ".rvproj2",
+        ".rpgmvp"
+      ],
+      "libretro": "RPG Maker",
+      "alwaysShow": true
+    }
+  ]
+}

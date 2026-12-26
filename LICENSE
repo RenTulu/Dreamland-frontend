@@ -1,0 +1,33 @@
+Dreamlands credits and licenses
+
+Application code
+----------------
+Dreamlands frontend source in this repository.
+
+Fonts
+-----
+Oxygen — Copyright (c) 2012 Vernon Adams — SIL Open Font License 1.1
+Cinzel Decorative — Copyright 2012 Natanael Gama — SIL Open Font License 1.1
+IM Fell English — Copyright (c) 2007 Igino Marini — SIL Open Font License 1.1
+Full OFL texts are in Assets/Fonts/.
+
+System logos and system art
+---------------------------
+The carousel logos and system backgrounds shipped in Assets/Systems/ are
+original wordmarks and plates drawn for Dreamlands. They are not copies of
+manufacturer trademarks, ES-DE theme logos, or other frontend artwork.
+
+Platform names are used only to identify the systems whose games the
+frontend organizes. All trademarks belong to their respective owners.
+
+To replace a logo or background, drop your own files into
+Assets/Systems/<system-id>/ or, on device, into LocalState/systems/<system-id>/.
+Supported names: logo.png, logo.svg, logo-cthulhu.svg, logo-linear.svg,
+art.png, art.svg, art-cthulhu.svg, art-linear.svg.
+
+If you add third-party logos, keep their license and attribution with the files.
+
+Game media
+----------
+Box art and screenshots are downloaded at runtime from the libretro
+thumbnail server and are not bundled with this app.

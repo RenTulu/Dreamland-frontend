@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
+  <rect x="18" y="28" width="404" height="224" rx="18" fill="#2B2B2B" stroke="#FAFAFA" stroke-width="4"/>
+  <rect x="36" y="46" width="368" height="8" fill="#C2C2C2"/>
+  <text x="220" y="148" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#FAFAFA" letter-spacing="3">WONDERSWAN</text>
+  <text x="220" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#C2C2C2" letter-spacing="2">BANDAI  1999</text>
+</svg>

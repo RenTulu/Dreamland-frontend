@@ -1,0 +1,19 @@
+Fonts bundled with Dreamlands
+
+Oxygen
+Copyright (c) 2012, Vernon Adams
+SIL Open Font License 1.1
+See OFL-Oxygen.txt
+
+Cinzel Decorative
+Copyright 2012 Natanael Gama
+SIL Open Font License 1.1
+See OFL-CinzelDecorative.txt
+
+IM Fell English
+Copyright (c) 2007 Igino Marini
+SIL Open Font License 1.1
+See OFL-IMFell.txt
+
+System logos and ornaments in this app are original drawings created for Dreamlands.
+They are not copied from ES-DE or other frontend themes.

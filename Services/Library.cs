@@ -7,33 +7,17 @@ using Dreamlands.Models;
 using Windows.Storage;
 using Windows.Storage.AccessCache;
 using Windows.Storage.Pickers;
-using Windows.Storage.Search;
 
 namespace Dreamlands.Services
 {
     public static class Library
     {
-        // extension -> libretro thumbnail system name
-        public static readonly Dictionary<string, string> Systems = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            [".nes"] = "Nintendo - Nintendo Entertainment System",
-            [".sfc"] = "Nintendo - Super Nintendo Entertainment System",
-            [".smc"] = "Nintendo - Super Nintendo Entertainment System",
-            [".gb"]  = "Nintendo - Game Boy",
-            [".gbc"] = "Nintendo - Game Boy Color",
-            [".gba"] = "Nintendo - Game Boy Advance",
-            [".n64"] = "Nintendo - Nintendo 64",
-            [".z64"] = "Nintendo - Nintendo 64",
-            [".v64"] = "Nintendo - Nintendo 64",
-            [".md"]  = "Sega - Mega Drive - Genesis",
-            [".gen"] = "Sega - Mega Drive - Genesis",
-            [".smd"] = "Sega - Mega Drive - Genesis",
-            [".sms"] = "Sega - Master System - Mark III",
-            [".gg"]  = "Sega - Game Gear",
-            [".pce"] = "NEC - PC Engine - TurboGrafx 16",
-        };
-
         const string Key = "folders";
+
+        static readonly HashSet<string> Sidecar = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".bin", ".img", ".sub", ".ccd"
+        };
 
         static List<string> Tokens()
         {
@@ -88,19 +72,102 @@ namespace Dreamlands.Services
 
         public static async Task<List<Game>> ScanAsync()
         {
+            if (SystemCatalog.All.Count == 0) await SystemCatalog.LoadAsync();
             var games = new List<Game>();
-            var opts = new QueryOptions(CommonFileQuery.OrderByName, Systems.Keys) { FolderDepth = FolderDepth.Deep };
             foreach (var t in Tokens())
             {
                 try
                 {
                     var folder = await StorageApplicationPermissions.FutureAccessList.GetFolderAsync(t);
-                    foreach (var f in await folder.CreateFileQueryWithOptions(opts).GetFilesAsync())
-                        games.Add(new Game { File = f, Title = Path.GetFileNameWithoutExtension(f.Name), System = Systems[f.FileType] });
+                    await ScanFolderAsync(folder, SystemCatalog.FindByFolder(folder.Name), games);
                 }
                 catch { /* folder gone or access revoked */ }
             }
-            return games.OrderBy(g => g.Title).ToList();
+            return games
+                .GroupBy(g => g.System + "|" + g.Title, StringComparer.OrdinalIgnoreCase)
+                .Select(g => g.First())
+                .OrderBy(g => g.Title)
+                .ToList();
         }
+
+        static async Task ScanFolderAsync(StorageFolder folder, SystemDef inherited, List<Game> games)
+        {
+            var here = SystemCatalog.FindByFolder(folder.Name) ?? inherited;
+            IReadOnlyList<StorageFile> files;
+            IReadOnlyList<StorageFolder> children;
+            try
+            {
+                files = await folder.GetFilesAsync();
+                children = await folder.GetFoldersAsync();
+            }
+            catch { return; }
+
+            var names = new HashSet<string>(files.Select(f => f.Name), StringComparer.OrdinalIgnoreCase);
+
+            if (here != null && here.Id == "rpgmaker")
+            {
+                var marker = files.FirstOrDefault(f =>
+                    f.Name.Equals("Game.ini", StringComparison.OrdinalIgnoreCase) ||
+                    f.Name.Equals("Game.exe", StringComparison.OrdinalIgnoreCase) ||
+                    f.FileType.Equals(".rxproj", StringComparison.OrdinalIgnoreCase) ||
+                    f.FileType.Equals(".rvproj2", StringComparison.OrdinalIgnoreCase));
+                if (marker != null)
+                {
+                    games.Add(MakeGame(marker, here, folder.DisplayName));
+                    return; // treat the folder as one RPG Maker game
+                }
+            }
+
+            foreach (var file in files)
+            {
+                var ext = file.FileType ?? "";
+                if (Sidecar.Contains(ext))
+                {
+                    var stem = Path.GetFileNameWithoutExtension(file.Name);
+                    if (names.Contains(stem + ".cue") || names.Contains(stem + ".gdi")) continue;
+                }
+
+                SystemDef sys = null;
+                if (here != null && (here.AcceptsExtension(ext) || IsGeneric(ext)))
+                    sys = here;
+                if (sys == null)
+                    sys = SystemCatalog.FindByUniqueExtension(ext);
+                if (sys == null) continue;
+                if (here != null && sys != here && !here.AcceptsExtension(ext) && SystemCatalog.FindByUniqueExtension(ext) == null)
+                    continue;
+
+                games.Add(MakeGame(file, sys, Path.GetFileNameWithoutExtension(file.Name)));
+            }
+
+            foreach (var child in children)
+                await ScanFolderAsync(child, here, games);
+        }
+
+        static bool IsGeneric(string ext)
+        {
+            switch ((ext ?? "").ToLowerInvariant())
+            {
+                case ".zip":
+                case ".7z":
+                case ".chd":
+                case ".cue":
+                case ".iso":
+                case ".bin":
+                case ".img":
+                case ".pbp":
+                case ".cso":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        static Game MakeGame(StorageFile file, SystemDef sys, string title) => new Game
+        {
+            File = file,
+            Title = title,
+            System = sys.Libretro,
+            SystemId = sys.Id
+        };
     }
 }
