@@ -49,14 +49,22 @@
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon></Compile>
     <Compile Include="MainPage.xaml.cs"><DependentUpon>MainPage.xaml</DependentUpon></Compile>
     <Compile Include="Models\Game.cs" />
+    <Compile Include="Models\ConsoleItem.cs" />
+    <Compile Include="Services\AppSettings.cs" />
     <Compile Include="Services\Emulators.cs" />
     <Compile Include="Services\Library.cs" />
     <Compile Include="Services\Scraper.cs" />
+    <Compile Include="Services\SystemCatalog.cs" />
+    <Compile Include="Themes\ThemePalette.cs" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest"><SubType>Designer</SubType></AppxManifest>
     <None Include="Dreamlands_Key.pfx" Condition="Exists('Dreamlands_Key.pfx')" />
     <Content Include="Assets\*.png" />
+    <Content Include="Assets\Fonts\*.ttf" />
+    <Content Include="Assets\Fonts\*.txt" />
+    <Content Include="Assets\Systems\**\*.*" />
+    <Content Include="Config\systems.json" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>

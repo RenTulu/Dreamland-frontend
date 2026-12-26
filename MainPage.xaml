@@ -1,80 +1,151 @@
 <Page x:Class="Dreamlands.MainPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <Border BorderBrush="#1F5C4A" BorderThickness="4" Background="#050A0A">
-   <Grid>
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    KeyDown="Page_KeyDown"
+    IsTabStop="True">
+  <Grid x:Name="Root" Background="#050A0A">
     <Canvas x:Name="Ambient" IsHitTestVisible="False" />
-    <Grid Padding="44,24">
+    <Canvas x:Name="Ornaments" IsHitTestVisible="False" />
+
+    <Grid Padding="56,28,56,0">
       <Grid.RowDefinitions>
-        <RowDefinition Height="Auto" />
         <RowDefinition Height="*" />
-        <RowDefinition Height="Auto" />
+        <RowDefinition Height="72" />
       </Grid.RowDefinitions>
 
-      <Grid Margin="0,0,0,12">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal">
-          <Viewbox x:Name="LogoHost" Width="112" Height="82" Margin="0,0,18,0" />
-          <StackPanel VerticalAlignment="Center">
-          <TextBlock x:Name="TitleLogo" Text="DREAMLANDS" FontFamily="Consolas, Courier New" FontSize="38" FontWeight="Bold" CharacterSpacing="250" Foreground="#6FE0B5" />
-          <TextBlock x:Name="HeaderSub" Text="&gt; SELECT A SYSTEM_" FontFamily="Consolas, Courier New" FontSize="16" Foreground="#7A3E9D" />
-          </StackPanel>
-        </StackPanel>
-        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16" HorizontalAlignment="Right" VerticalAlignment="Center">
-          <Button Content="ROM FOLDERS" Click="Folders_Click" FontFamily="Consolas, Courier New" Foreground="#6FE0B5" Background="#12261F" CornerRadius="0" />
-          <Button Content="SCRAPE ART" Click="Scrape_Click" FontFamily="Consolas, Courier New" Foreground="#6FE0B5" Background="#12261F" CornerRadius="0" />
-          <Button Content="RESET EMULATORS" Click="ResetEmus_Click" FontFamily="Consolas, Courier New" Foreground="#6FE0B5" Background="#12261F" CornerRadius="0" />
-        </StackPanel>
-      </Grid>
+      <!-- SYSTEM VIEW -->
+      <Grid x:Name="SystemView">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-      <Grid Grid.Row="1">
-        <!-- Home: 3D carousel of consoles -->
-        <Grid x:Name="ConsolePanel">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <ContentControl x:Name="ConsoleHost" IsTabStop="True" UseSystemFocusVisuals="False"
-                          HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
-                          MinHeight="400" KeyDown="Console_KeyDown">
-            <Grid x:Name="ConsoleStage" />
-          </ContentControl>
-          <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,8,0,0">
-            <TextBlock x:Name="ConsoleTitle" FontFamily="Consolas, Courier New" FontSize="28" FontWeight="Bold" Foreground="#6FE0B5" HorizontalAlignment="Center" />
-            <TextBlock x:Name="ConsoleSub" FontFamily="Consolas, Courier New" FontSize="14" Foreground="#7A3E9D" HorizontalAlignment="Center" />
-            <TextBlock Text="LEFT / RIGHT: BROWSE    LB / RB: JUMP    A: ENTER" FontFamily="Consolas, Courier New" FontSize="12" Foreground="#3F8F78"
-                       HorizontalAlignment="Center" Margin="0,6,0,0" />
-          </StackPanel>
-          <TextBlock x:Name="EmptyText" Grid.RowSpan="2" Text="THE DEEP IS EMPTY.&#x0a;ADD A ROM FOLDER TO BEGIN." TextAlignment="Center"
-                     FontFamily="Consolas, Courier New" FontSize="20" Foreground="#3F8F78" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+        <Grid Margin="0,4,0,0">
+          <TextBlock x:Name="ClockText" FontSize="22" Foreground="#D6F5E8" VerticalAlignment="Center" />
+          <TextBlock x:Name="BrandText" Text="DREAMLANDS" FontSize="18" Foreground="#6FE0B5"
+                     HorizontalAlignment="Right" VerticalAlignment="Center" CharacterSpacing="180" />
         </Grid>
 
-        <!-- Console: 3D carousel of box art -->
-        <Grid x:Name="GamesPanel" Visibility="Collapsed">
-          <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-          </Grid.RowDefinitions>
-          <ContentControl x:Name="StageHost" IsTabStop="True" UseSystemFocusVisuals="False"
-                          HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
-                          MinHeight="400" KeyDown="Stage_KeyDown">
-            <Grid x:Name="Stage" />
-          </ContentControl>
-          <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,8,0,0">
-            <TextBlock x:Name="TitleText" FontFamily="Consolas, Courier New" FontSize="26" FontWeight="Bold" Foreground="#D6F5E8"
-                       HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="1000" />
-            <TextBlock x:Name="SubText" FontFamily="Consolas, Courier New" FontSize="14" Foreground="#7A3E9D" HorizontalAlignment="Center" />
-            <TextBlock Text="LEFT / RIGHT: BROWSE    LB / RB: JUMP 10    A: LAUNCH    B: BACK" FontFamily="Consolas, Courier New" FontSize="12" Foreground="#3F8F78"
-                       HorizontalAlignment="Center" Margin="0,6,0,0" />
+        <Grid Grid.Row="1">
+          <Image x:Name="SystemArt" Stretch="UniformToFill" Opacity="0.22" IsHitTestVisible="False" />
+          <Grid VerticalAlignment="Center" Height="420">
+            <Rectangle x:Name="SysLineTop" Height="2" VerticalAlignment="Top" Margin="0,78,0,0" Fill="#1F5C4A" Opacity="0.85" />
+            <Rectangle x:Name="SysLineBot" Height="2" VerticalAlignment="Bottom" Margin="0,0,0,78" Fill="#1F5C4A" Opacity="0.85" />
+            <TextBlock x:Name="SysCountText" FontSize="26" Foreground="#D6F5E8" HorizontalAlignment="Right"
+                       VerticalAlignment="Top" Margin="0,42,8,0" />
+            <Canvas x:Name="SystemStage" />
+          </Grid>
+          <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,18">
+            <TextBlock x:Name="SysNameText" FontSize="42" Foreground="#D6F5E8" HorizontalAlignment="Center" />
+            <TextBlock x:Name="SysInfoText" FontSize="20" Foreground="#6FE0B5" HorizontalAlignment="Center" Margin="0,6,0,0" />
           </StackPanel>
+          <TextBlock x:Name="EmptyText" Text="No ROM folders yet. Press Start, then open ROM Folders."
+                     FontSize="24" Foreground="#6FE0B5" TextAlignment="Center" TextWrapping="Wrap"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
         </Grid>
       </Grid>
 
-      <TextBlock x:Name="Status" Grid.Row="2" FontFamily="Consolas, Courier New" Foreground="#3F8F78" Margin="0,8,0,0" Text="" />
+      <!-- GAMELIST VIEW -->
+      <Grid x:Name="GamesView" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock x:Name="GameSysName" FontSize="34" Foreground="#D6F5E8" />
+            <TextBlock x:Name="GameSysInfo" FontSize="18" Foreground="#6FE0B5" Margin="0,2,0,0" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+            <TextBlock x:Name="ClockTextGames" FontSize="20" Foreground="#D6F5E8" HorizontalAlignment="Right" />
+            <TextBlock x:Name="GameCountText" FontSize="20" Foreground="#D6F5E8" HorizontalAlignment="Right" Margin="0,6,0,0" />
+          </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.36*" />
+            <ColumnDefinition Width="0.40*" />
+            <ColumnDefinition Width="0.24*" />
+          </Grid.ColumnDefinitions>
+
+          <Grid>
+            <Rectangle x:Name="ListRule" Height="2" VerticalAlignment="Top" Fill="#1F5C4A" Margin="0,0,18,0" />
+            <StackPanel x:Name="GameListHost" Margin="0,14,18,8" />
+          </Grid>
+
+          <Grid Grid.Column="1" Margin="8,0,8,8">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid>
+              <Image x:Name="MediaShot" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Border x:Name="BoxFrame" Width="150" Height="200" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                      Margin="8,0,0,8" BorderThickness="2" BorderBrush="#1F5C4A" Background="#0E1C19">
+                <Image x:Name="MediaBox" Stretch="Uniform" />
+              </Border>
+              <TextBlock x:Name="MediaFallback" FontSize="28" Foreground="#6FE0B5" TextWrapping="Wrap"
+                         TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+            </Grid>
+            <TextBlock x:Name="DescText" Grid.Row="1" FontSize="18" Foreground="#D6F5E8" TextWrapping="Wrap"
+                       MaxLines="5" Margin="4,10,4,0" />
+          </Grid>
+
+          <Grid Grid.Column="2" Margin="8,0,0,8">
+            <StackPanel x:Name="MetaHost" />
+            <TextBlock x:Name="WatermarkText" FontSize="28" Foreground="#1F5C4A" Opacity="0.55"
+                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4" />
+          </Grid>
+        </Grid>
+      </Grid>
+
+      <!-- HELP BAR -->
+      <Border x:Name="HelpBar" Grid.Row="1" Background="#020606" Margin="-56,0,-56,0" Padding="28,0">
+        <StackPanel x:Name="HelpHost" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
     </Grid>
-   </Grid>
-  </Border>
+
+    <TextBlock x:Name="Status" FontSize="16" Foreground="#3F8F78" Margin="60,0,60,80"
+               VerticalAlignment="Bottom" HorizontalAlignment="Left" />
+
+    <!-- FULLSCREEN MEDIA -->
+    <Grid x:Name="MediaViewer" Visibility="Collapsed" Background="#E6000000">
+      <Image x:Name="MediaViewerImage" Stretch="Uniform" Margin="80" />
+      <TextBlock x:Name="MediaViewerHint" Text="B  Close" FontSize="20" Foreground="#D6F5E8"
+                 HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,36" />
+    </Grid>
+
+    <!-- SCREENSAVER -->
+    <Grid x:Name="Screensaver" Visibility="Collapsed" Background="#F2050A0A">
+      <Image x:Name="ScreensaverImage" Stretch="Uniform" Margin="120" Opacity="0.9" />
+      <TextBlock x:Name="ScreensaverTitle" FontSize="28" Foreground="#6FE0B5" HorizontalAlignment="Center"
+                 VerticalAlignment="Bottom" Margin="0,0,0,48" />
+    </Grid>
+
+    <!-- MENUS -->
+    <Grid x:Name="MenuOverlay" Visibility="Collapsed" Background="#99000000">
+      <Border x:Name="MenuPanel" Width="760" MaxHeight="720" VerticalAlignment="Center" HorizontalAlignment="Center"
+              Background="#0B1211" BorderBrush="#1F5C4A" BorderThickness="1" CornerRadius="10" Padding="0,18,0,12">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock x:Name="MenuTitle" Text="MAIN MENU" FontSize="36" Foreground="#D6F5E8"
+                     HorizontalAlignment="Center" Margin="0,8,0,16" CharacterSpacing="80" />
+          <StackPanel x:Name="MenuHost" Grid.Row="1" Margin="18,0" />
+          <TextBlock x:Name="MenuFooter" Grid.Row="2" Text="Dreamlands" FontSize="16" Foreground="#3F8F78"
+                     HorizontalAlignment="Center" Margin="0,12,0,4" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
 </Page>

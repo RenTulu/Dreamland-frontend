@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#050A0A"/>
+  <circle cx="960" cy="430" r="280" fill="#1F5C4A" opacity="0.35"/>
+  <text x="960" y="450" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="72" fill="#6FE0B5" opacity="0.18" letter-spacing="10">NES</text>
+</svg>
