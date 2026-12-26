@@ -975,7 +975,7 @@ namespace Dreamlands
 
         void ShowRandomScreensaver()
         {
-            var pool = allGames.Where(g => g.DisplayArt != null).ToList();
+            var pool = allGames.Where(game => game.DisplayArt != null).ToList();
             if (pool.Count == 0) pool = allGames;
             if (pool.Count == 0)
             {
@@ -983,9 +983,9 @@ namespace Dreamlands
                 ScreensaverImage.Source = null;
                 return;
             }
-            var g = pool[new Random().Next(pool.Count)];
-            ScreensaverImage.Source = g.DisplayArt;
-            ScreensaverTitle.Text = g.Title;
+            var pick = pool[new Random().Next(pool.Count)];
+            ScreensaverImage.Source = pick.DisplayArt;
+            ScreensaverTitle.Text = pick.Title;
         }
 
         // ---------- launching ----------
